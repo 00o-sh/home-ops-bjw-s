@@ -1,0 +1,192 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: sonarr
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: sonarr
+  interval: 30m
+  values:
+    externalSecrets:
+      sonarr:
+        refreshInterval: 12h
+        secretStoreRef:
+          kind: ClusterSecretStore
+          name: onepassword-connect
+        data:
+          - secretKey: api_key
+            remoteRef:
+              key: Sonarr
+              property: api_key
+    controllers:
+      sonarr:
+        annotations:
+          reloader.stakater.com/auto: "true"
+        pod:
+          labels:
+            egress.policy.home.arpa/internet: "true"
+          securityContext:
+            fsGroup: 2000
+            fsGroupChangePolicy: "OnRootMismatch"
+            runAsGroup: 2000
+            runAsNonRoot: true
+            runAsUser: 2000
+        containers:
+          app:
+            image:
+              repository: ghcr.io/home-operations/sonarr
+              tag: 5.0.0.3190
+            env:
+              SONARR__APP__INSTANCENAME: Sonarr
+              SONARR__AUTH__APIKEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: "{{ .Release.Name }}"
+                    key: api_key
+              SONARR__AUTH__METHOD: External
+              SONARR__AUTH__REQUIRED: Enabled
+              SONARR__LOG__DBENABLED: "False"
+              SONARR__LOG__LEVEL: info
+              SONARR__SERVER__ALLOWEDHOSTS: "*"
+              SONARR__SERVER__PORT: &port 8989
+              SONARR__UPDATE__BRANCH: develop
+            probes:
+              liveness:
+                enabled: true
+                spec:
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+                  failureThreshold: 5
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /ping
+                    port: *port
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+                  failureThreshold: 5
+              startup:
+                enabled: true
+                spec:
+                  failureThreshold: 30
+                  periodSeconds: 10
+            resources:
+              requests:
+                cpu: 20m
+              limits:
+                memory: 1Gi
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop:
+                  - ALL
+    networkpolicies:
+      sonarr:
+        type: cilium
+        egress:
+          - toEndpoints:
+              - matchLabels:
+                  k8s:io.kubernetes.pod.namespace: downloads
+                  app.kubernetes.io/name: prowlarr
+            toPorts:
+              - ports:
+                  - port: "9696"
+                    protocol: TCP
+          - toEndpoints:
+              - matchLabels:
+                  k8s:io.kubernetes.pod.namespace: downloads
+                  app.kubernetes.io/name: qbittorrent
+              - matchLabels:
+                  k8s:io.kubernetes.pod.namespace: downloads
+                  app.kubernetes.io/name: sabnzbd
+              - matchLabels:
+                  k8s:io.kubernetes.pod.namespace: selfhosted
+                  app.kubernetes.io/name: chaski
+            toPorts:
+              - ports:
+                  - port: "8080"
+                    protocol: TCP
+          - toEndpoints:
+              - matchLabels:
+                  k8s:io.kubernetes.pod.namespace: media
+                  app.kubernetes.io/name: jellyfin
+            toPorts:
+              - ports:
+                  - port: "8096"
+                    protocol: TCP
+        endpointSelector:
+          matchLabels:
+            app.kubernetes.io/controller: sonarr
+            app.kubernetes.io/instance: sonarr
+            app.kubernetes.io/name: sonarr
+        ingress:
+          - fromEndpoints:
+              - matchLabels:
+                  k8s:io.kubernetes.pod.namespace: network
+                  gateway.networking.k8s.io/gateway-name: envoy-internal
+              - matchLabels:
+                  k8s:io.kubernetes.pod.namespace: downloads
+                  k8s:app.kubernetes.io/controller: autobrr
+                  k8s:app.kubernetes.io/instance: autobrr
+                  k8s:app.kubernetes.io/name: autobrr
+              - matchLabels:
+                  k8s:io.kubernetes.pod.namespace: downloads
+                  k8s:app.kubernetes.io/controller: bazarr
+                  k8s:app.kubernetes.io/instance: bazarr
+                  k8s:app.kubernetes.io/name: bazarr
+              - matchLabels:
+                  k8s:io.kubernetes.pod.namespace: downloads
+                  k8s:app.kubernetes.io/controller: prowlarr
+                  k8s:app.kubernetes.io/instance: prowlarr
+                  k8s:app.kubernetes.io/name: prowlarr
+              - matchLabels:
+                  k8s:io.kubernetes.pod.namespace: downloads
+                  k8s:app.kubernetes.io/controller: qui
+                  k8s:app.kubernetes.io/instance: qui
+                  k8s:app.kubernetes.io/name: qui
+              - matchLabels:
+                  k8s:io.kubernetes.pod.namespace: downloads
+                  k8s:app.kubernetes.io/controller: recyclarr
+                  k8s:app.kubernetes.io/instance: recyclarr
+                  k8s:app.kubernetes.io/name: recyclarr
+              - matchLabels:
+                  k8s:io.kubernetes.pod.namespace: media
+                  k8s:app.kubernetes.io/controller: maintainerr
+                  k8s:app.kubernetes.io/instance: maintainerr
+                  k8s:app.kubernetes.io/name: maintainerr
+            toPorts:
+              - ports:
+                  - port: "8989"
+                    protocol: TCP
+    persistence:
+      config:
+        existingClaim: sonarr-config
+      media:
+        type: nfs
+        path: /mnt/tank/media
+        server: gladius.bjw-s.internal
+        globalMounts:
+          - path: /data/nas-media
+      tmpfs:
+        type: emptyDir
+        globalMounts:
+          - path: /tmp
+            subPath: tmp
+    route:
+      app:
+        hostnames:
+          - sonarr.bjw-s.dev
+        parentRefs:
+          - name: envoy-internal
+            namespace: network
+    service:
+      app:
+        ports:
+          http:
+            port: *port
