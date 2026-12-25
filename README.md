@@ -7,28 +7,25 @@
 _... managed by Flux, Renovate and GitHub Actions_ :robot:
 
 [![Discord](https://img.shields.io/discord/673534664354430999?style=for-the-badge&label&logo=discord&logoColor=white&color=blue)](https://discord.gg/home-operations)&nbsp;
-[![Renovate](https://img.shields.io/github/actions/workflow/status/bjw-s/.github/schedule-renovate.yaml?branch=main&label=&logo=renovatebot&style=for-the-badge&color=blue)](https://github.com/bjw-s/home-ops/actions/workflows/schedule-renovate.yaml)
+[![Renovate](https://img.shields.io/badge/powered_by-Renovate-blue?style=for-the-badge&logo=renovate)](https://www.mend.io/renovate/)
 
-Main k8s cluster stats:
+Kubernetes cluster stats:
 
-[![Kubernetes](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbjw-s%2Fhome-ops%2Fmain%2Fkubernetes%2Fmain%2Ftalos%2Ftalconfig.yaml&query=%24.kubernetesVersion&flat-square&logo=kubernetes&logoColor=white&label=version)
-](https://www.talos.dev/)&nbsp;
-[![Age-Days](https://img.shields.io/endpoint?url=https%3A%2F%2Fkromgo.bjw-s.dev%2Fquery%3Fformat%3Dendpoint%26metric%3Dmain_cluster_age_days&style=flat-square&label=Age)](https://github.com/kashalls/kromgo/)&nbsp;
-[![Node-Count](https://img.shields.io/endpoint?url=https%3A%2F%2Fkromgo.bjw-s.dev%2Fquery%3Fformat%3Dendpoint%26metric%3Dmain_cluster_node_count&style=flat-square&label=Nodes)](https://github.com/kashalls/kromgo/)&nbsp;
-[![Pod-Count](https://img.shields.io/endpoint?url=https%3A%2F%2Fkromgo.bjw-s.dev%2Fquery%3Fformat%3Dendpoint%26metric%3Dmain_cluster_pod_count&style=flat-square&label=Pods)](https://github.com/kashalls/kromgo/)&nbsp;
-[![CPU-Usage](https://img.shields.io/endpoint?url=https%3A%2F%2Fkromgo.bjw-s.dev%2Fquery%3Fformat%3Dendpoint%26metric%3Dmain_cluster_cpu_usage&style=flat-square&label=CPU)](https://github.com/kashalls/kromgo/)&nbsp;
-[![Memory-Usage](https://img.shields.io/endpoint?url=https%3A%2F%2Fkromgo.bjw-s.dev%2Fquery%3Fformat%3Dendpoint%26metric%3Dmain_cluster_memory_usage&style=flat-square&label=Memory)](https://github.com/kashalls/kromgo/)&nbsp;
+[![Talos](https://kromgo.bjw-s.dev/badges/talos_version)](https://talos.dev)&nbsp;
+[![Kubernetes](https://kromgo.bjw-s.dev/badges/kubernetes_version)](https://kubernetes.io)&nbsp;&nbsp;
+[![Flux](https://kromgo.bjw-s.dev/badges/flux_version)](https://fluxcd.io)
+
+[![Age-Days](https://kromgo.bjw-s.dev/badges/cluster_age_days)](https://github.com/home-operations/kromgo/)&nbsp;
+[![Nodes](https://kromgo.bjw-s.dev/badges/cluster_node_count)](https://github.com/home-operations/kromgo/)&nbsp;
+[![Alerts](https://kromgo.bjw-s.dev/badges/cluster_alert_count)](https://github.com/home-operations/kromgo/)&nbsp;
+[![Pod-Count](https://kromgo.bjw-s.dev/badges/cluster_pod_count)](https://github.com/home-operations/kromgo/)&nbsp;
+[![CPU-Usage](https://kromgo.bjw-s.dev/badges/cluster_cpu_usage)](https://github.com/home-operations/kromgo/)&nbsp;
+[![Memory-Usage](https://kromgo.bjw-s.dev/badges/cluster_memory_usage)](https://github.com/home-operations/kromgo/)
 
 </div>
-<br><br>
+<br>
 
 👋 Welcome to my Home Operations repository. This is a mono repository for my home infrastructure and Kubernetes cluster. I try to adhere to Infrastructure as Code (IaC) and GitOps practices using the tools like [Ansible](https://www.ansible.com/), [Terraform](https://www.terraform.io/), [Kubernetes](https://kubernetes.io/), [Flux](https://github.com/fluxcd/flux2), [Renovate](https://github.com/renovatebot/renovate) and [GitHub Actions](https://github.com/features/actions).
-
----
-
-### 📖 Docs
-
-The documentation that goes along with this repo can be found [over here](https://bjw-s.github.io/home-ops/).
 
 ---
 
@@ -40,10 +37,10 @@ If you like this project, please consider supporting my work through my [GitHub 
 
 ### :handshake: Thanks
 
-Thanks to all the people who donate their time to the [Kubernetes @Home](https://discord.gg/k8s-at-home) Discord community. A lot of inspiration for my cluster comes from the people that have shared their clusters using the [k8s-at-home](https://github.com/topics/k8s-at-home) GitHub topic. Be sure to check out the [Kubernetes @Home search](https://nanne.dev/k8s-at-home-search/) for ideas on how to deploy applications or get ideas on what you can deploy.
+Thanks to all the people who donate their time to the [Home Operations](https://discord.gg/home-operations) Discord community. A lot of inspiration for my cluster comes from the people that have shared their clusters using the [k8s-at-home](https://github.com/topics/k8s-at-home) GitHub topic. Be sure to check out the awesome [Kubesearch](http://kubesearch.dev) tool for ideas on how to deploy applications or get ideas on what you can deploy.
 
 ---
 
 ### 🔏 License
 
-See [LICENSE](https://github.com/bjw-s/home-ops/blob/main/LICENSE)
+See [LICENSE](https://github.com/bjw-s-labs/home-ops/blob/main/LICENSE)

@@ -1,0 +1,50 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/renovate-operator.mogenius.com/renovatejob_v1alpha1.json
+apiVersion: renovate-operator.mogenius.com/v1alpha1
+kind: RenovateJob
+metadata:
+  name: forgejo-bjw-s-labs
+  namespace: renovate
+spec:
+  discoveryFilters:
+    - bjw-s-labs/*
+  extraEnv:
+    - name: LOG_LEVEL
+      value: debug
+    - name: RENOVATE_ALLOWED_COMMANDS
+      value: |-
+        ["pnpm run bundle"]
+    - name: RENOVATE_HOST_RULES
+      value: >-
+        [
+          {
+            "matchHost": "https://git.bjw-s.dev",
+            "allowInternal": true
+          }
+        ]
+  image: ghcr.io/renovatebot/renovate:45.44.5
+  parallelism: 5
+  provider:
+    name: forgejo
+    endpoint: https://git.bjw-s.dev/api/v1
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+  scratchVolume:
+    enabled: true
+    ephemeral:
+      volumeClaimTemplate:
+        spec:
+          accessModes:
+            - ReadWriteOnce
+          resources:
+            requests:
+              storage: 10Gi
+          storageClassName: miroir-local-slow
+  schedule: 0 * * * *
+  secretRef: renovate-secret
+  webhook:
+    enabled: true
+    authentication:
+      enabled: false

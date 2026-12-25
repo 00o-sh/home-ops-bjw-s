@@ -1,10 +1,9 @@
 {
-    "recommendations": [
-        "hashicorp.terraform",
-        "ms-kubernetes-tools.vscode-kubernetes-tools",
-        "ms-vscode-remote.remote-containers",
-        "redhat.ansible",
-        "tamasfe.even-better-toml",
-        "redhat.vscode-yaml"
-    ]
+  "recommendations": [
+    "hverlin.mise-vscode",
+    "tamasfe.even-better-toml",
+    "samuelcolvin.jinjahtml",
+    "oxc.oxc-vscode",
+    "nefrob.vscode-just-syntax"
+  ]
 }
