@@ -55,7 +55,7 @@ spec:
               - env:
                   - name: DEBIAN_FRONTEND
                     value: noninteractive
-                image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-26.04@sha256:d21c546f75b0b4acb51969562d93c2d5dfdab5db74eca05e24e0f0c7b875c657
+                image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-26.04@sha256:1b35816f736fb7c7a449512653ef54548c5e424fc5c6a75eec39e94662d4b867
                 imagePullPolicy: IfNotPresent
                 name: main
                 resources:
@@ -106,7 +106,7 @@ spec:
                     value: "1"
                   - name: DOCKER_CERT_PATH
                     value: /certs/client
-                image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-26.04@sha256:d21c546f75b0b4acb51969562d93c2d5dfdab5db74eca05e24e0f0c7b875c657
+                image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-26.04@sha256:1b35816f736fb7c7a449512653ef54548c5e424fc5c6a75eec39e94662d4b867
                 imagePullPolicy: IfNotPresent
                 name: main
                 resources:
